@@ -3,9 +3,7 @@ name = "business_hisab"
 version = "1.0.0"
 description = "Business Hisab and Calculator"
 requires-python = ">=3.11"
-dependencies = [
-    "flet[all]",
-]
+dependencies = ["flet[all]"]
 
 [tool.flet]
 org = "org.business"
