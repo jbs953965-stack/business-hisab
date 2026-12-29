@@ -1,4 +1,4 @@
-name: Build Flet Android APK
+name: Build Flet APK
 
 on:
   push:
@@ -6,31 +6,22 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Build APK
+        id: build
+        uses: flet-dev/flet-build-action@v1
         with:
-          python-version: '3.11'
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.24.3'
-          channel: 'stable'
-
-      - name: Install Flet and Build APK
-        run: |
-          pip install flet==0.24.1
-          flet build apk --project "Business Hisab" --org "org.business"
+          target: apk
+          build-number: ${{ github.run_number }}
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Business-Hisab-APK
-          path: build/apk/*.apk
+          path: ${{ steps.build.outputs.archive-path }}
+          archive: false
+          if-no-files-found: error
