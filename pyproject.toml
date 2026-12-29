@@ -1,0 +1,16 @@
+[project]
+name = "business_hisab"
+version = "1.0.0"
+description = "Business Hisab and Calculator"
+requires-python = ">=3.11"
+dependencies = [
+    "flet[all]",
+]
+
+[tool.flet]
+org = "org.business"
+product = "Business Hisab"
+company = "Business Hisab"
+
+[tool.flet.app]
+path = "."
