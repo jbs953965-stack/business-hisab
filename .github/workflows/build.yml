@@ -11,6 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Linux dependencies for Flutter Doctor
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev mesa-utils clang cmake ninja-build pkg-config
+
       - name: Build APK
         id: build
         uses: flet-dev/flet-build-action@v1
