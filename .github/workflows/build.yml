@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Flet Android APK
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -16,20 +16,21 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.11'
 
-      - name: Install Buildozer and dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential git zip unzip openjdk-17-jdk python3-pip autoconf automake libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev gettext
-          pip install --upgrade pip buildozer==1.5.0 cython==0.29.33
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.3'
+          channel: 'stable'
 
-      - name: Build APK with Buildozer
+      - name: Install Flet and Build APK
         run: |
-          yes | buildozer -v android debug
+          pip install flet==0.24.1
+          flet build apk --project "Business Hisab" --org "org.business"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Business-Hisab-APK
-          path: bin/*.apk
+          path: build/apk/*.apk
